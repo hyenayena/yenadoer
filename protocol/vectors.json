@@ -1,0 +1,309 @@
+{
+  "code": {
+    "invalid": [
+      {
+        "code": "YD1-07JQRTAY-PB317GDY-AKNP2MT3-X0NPN5AF-H109N8XD-3YKKKM04-3WD2D6X2-N6RBFFP5-SK9XNRF8-XZVFT10B-28CJ09SE-6MY46JJH-B1FPCVBM-04106105-0R3GGTT9-T801MXVK-78QJYYB5-DSGJWSBR-C5PQ0V35-5SHPYV9F-CHQPAWP5-WXAKA",
+        "reason": "checksum"
+      },
+      {
+        "code": "YA1-07JQRTAY-PB317GDY-AKNP2MT3-X0NPN5AF-H109N8XD-3YKKKM04-3WD2D6X2-N6RBFFP5-SK9XNRF8-XZVFT10B-28CJ09SE-6MY46JJH-B1FPCVBM-04106105-0R3GGTT9-T801MXVK-78QJYYB5-DSGJWSBR-C5PQ0V35-5SHPYV9F-CHQPAWP5-WX6KA",
+        "reason": "prefix"
+      },
+      {
+        "code": "YD1-07JQRTAY-PB317GDY-AKNP2MT3-X0NPN5AF-H109N8XD-3YKKKM04-3WD2D6X2-N6RBFFP5-SK9XNRF8-XZVFT10B-28CJ09SE-6MY46JJH-B1FPCVBM-04106105-0R3GGTT9-T801MXVK-78QJYYB5-DSGJWSBR-C5PQ0V35-5SHPYV9F-CHQPAWP5-WX6KAU",
+        "reason": "alphabet"
+      },
+      {
+        "code": "YD1-08000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002Y0",
+        "reason": "checksum"
+      },
+      {
+        "code": "YD1-07JQRTAY-PB317GDY-AKNP2MT3-X0NPN5AF-H109N8XD-3YKKKM04-3WD2D6X2-N6RBFFP5-SK9XNRF8-XZVFT10B-28CJ09SE-6MY46JJH-B1FPCVBM-04106105-0R3GGTT9-T801RT3M-EHR3MBSF-F5JPWR9E-CNW62VBG-DHJJWRVF-DMQP8VV5-E92XRNR8",
+        "reason": "host"
+      },
+      {
+        "code": "YD1-0000",
+        "reason": "short"
+      }
+    ],
+    "valid": [
+      {
+        "code": "YD1-07JQRTAY-PB317GDY-AKNP2MT3-X0NPN5AF-H109N8XD-3YKKKM04-3WD2D6X2-N6RBFFP5-SK9XNRF8-XZVFT10B-28CJ09SE-6MY46JJH-B1FPCVBM-04106105-0R3GGTT9-T801MXVK-78QJYYB5-DSGJWSBR-C5PQ0V35-5SHPYV9F-CHQPAWP5-WX6KA",
+        "doerPub": "e57c695eb2c613c1be54eb615343e82b6a954f88409aa3ad1fa739d0041f1a26",
+        "expires": 1800000000,
+        "host": "ws://yena.example.com/doer",
+        "id": "0102030405060708",
+        "psk": "9ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d74"
+      },
+      {
+        "code": "YD1-07JQRTAY-PB317GDY-AKNP2MT3-X0NPN5AF-H109N8XD-3YKKKM04-3WD2D6X2-N6RBFFP5-SK9XNRF8-XZVFT10B-28CJ09SE-6MY46JJH-B1FPCVBM-04106105-0R3GGTT9-T80C2XVK-ECX2YBV1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2RB1-C5GP2R9E-CNW62VBG-DHJJWRVF-DMQP8VV5-EB0749B8",
+        "doerPub": "e57c695eb2c613c1be54eb615343e82b6a954f88409aa3ad1fa739d0041f1a26",
+        "expires": 1800000000,
+        "host": "wss://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com/doer",
+        "id": "0102030405060708",
+        "psk": "9ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d74"
+      }
+    ]
+  },
+  "fingerprint": [
+    {
+      "doerPub": "e57c695eb2c613c1be54eb615343e82b6a954f88409aa3ad1fa739d0041f1a26",
+      "words": "classic topmost jawbone suspense dupont checkup",
+      "yenaPub": "57e53fec1db22e1708adc8fa76d7946104d9a5e0be62faaa1be87e77efaf5b22"
+    },
+    {
+      "doerPub": "57e53fec1db22e1708adc8fa76d7946104d9a5e0be62faaa1be87e77efaf5b22",
+      "words": "dropper inverse endow aztec flytrap indulge",
+      "yenaPub": "e57c695eb2c613c1be54eb615343e82b6a954f88409aa3ad1fa739d0041f1a26"
+    }
+  ],
+  "hello": [
+    {
+      "bytes": "59444f3101a1b2c3d4e5f60718",
+      "id": "a1b2c3d4e5f60718",
+      "mode": "pair",
+      "prologue": "79656e61646f65722f310a59444f3101a1b2c3d4e5f60718"
+    },
+    {
+      "bytes": "59444f3102",
+      "mode": "connect",
+      "prologue": "79656e61646f65722f310a59444f3102"
+    }
+  ],
+  "scanner": {
+    "hits": [
+      {
+        "parts": [
+          "-----BEGIN OPENSSH PRIV",
+          "ATE KEY-----"
+        ],
+        "pattern": "pem-private-key"
+      },
+      {
+        "parts": [
+          "-----BEGIN RSA PRIV",
+          "ATE KEY-----"
+        ],
+        "pattern": "pem-private-key"
+      },
+      {
+        "parts": [
+          "AKIAQ7ZK3M",
+          "2PX9RW4T6V"
+        ],
+        "pattern": "aws-access-key"
+      },
+      {
+        "parts": [
+          "ghp_aB3dE5fG7hJ9kL1m",
+          "N3pQ5rS7tU9vW1xY3zA5"
+        ],
+        "pattern": "github-token"
+      },
+      {
+        "parts": [
+          "github_pat_11ABCDEFG0123456789_abcdefg",
+          "hijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRS"
+        ],
+        "pattern": "github-token"
+      },
+      {
+        "parts": [
+          "sk-ant-api03-Zx8Y",
+          "w7Vu6Ts5Rq4Po3Nm2"
+        ],
+        "pattern": "anthropic-key"
+      },
+      {
+        "parts": [
+          "sk-proj-Ab1Cd2Ef3Gh4Ij",
+          "5Kl6Mn7Op8Qr9St0Uv1Wx2"
+        ],
+        "pattern": "openai-key"
+      },
+      {
+        "parts": [
+          "xoxb-12",
+          "3456789012-abcdefABCDEF"
+        ],
+        "pattern": "slack-token"
+      },
+      {
+        "parts": [
+          "https://hooks.slack.com/services/T0000",
+          "0000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+        ],
+        "pattern": "slack-webhook"
+      },
+      {
+        "parts": [
+          "AIzaSyA1b2C3d4E5f6G",
+          "7h8I9j0K1l2M3n4O5p6Q"
+        ],
+        "pattern": "google-api-key"
+      },
+      {
+        "parts": [
+          "sk_live_4eC39HqL",
+          "yjWDarjtT1zdp7dc"
+        ],
+        "pattern": "stripe-live-key"
+      },
+      {
+        "parts": [
+          "npm_aB1cD2eF3gH4iJ5k",
+          "L6mN7oP8qR9sT0uV1wX2"
+        ],
+        "pattern": "npm-token"
+      },
+      {
+        "parts": [
+          "API_TOKEN=q8Zr2Lm5Xv",
+          "9Tb3Nc7Wd1Hf6Jk4Pg0Ys"
+        ],
+        "pattern": "generic-secret"
+      },
+      {
+        "parts": [
+          "\"password\": \"Tr0ub4dor",
+          "X3xKq9mZ2vL7pW5nB8cX1\""
+        ],
+        "pattern": "generic-secret"
+      }
+    ],
+    "misses": [
+      "public key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl",
+      "token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sk-short",
+      "the key is in the vault",
+      "commit 9fceb02d0ae598e95dc970b74767f19372d61af8"
+    ]
+  },
+  "transcripts": [
+    {
+      "handshake": [
+        "b99fe0f4c73a06edee98321e8753ab3e17d483a84b47b426f3d246fd0212920eb7f56410b5683d331d6657a9b4ff1636",
+        "ab4a93b89a41a1fb3c39a5da9fc79769e8aa555adcea2d1fea68c9896565617c4d2470b84a5b6e0434a6aa58f4fda74cadd77ccc12e1a57dd892b4cf2d14dcb3deb040fe96b730aa031a5a64d3a809fe62248697b46259a69e42ede06c687067",
+        "1b0437c94eb26e3650b42b7db1fa40e5b7bc2b9645b919a84ce4c70d5373452b0f7305703f599f5c1f4d270fff92c1c2b31ca509cdf00dbd6a2e52fe05f1e9a4"
+      ],
+      "handshakeHash": "1410b2369e8fe71fa856229b9f0105562a089e7bea1ca173da071efd46d58cb0",
+      "initEphemeral": "3e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb02091017",
+      "initStatic": "1f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8",
+      "name": "pair",
+      "prologue": "79656e61646f65722f310a59444f3101a1b2c3d4e5f60718",
+      "protocol": "Noise_XXpsk3_25519_ChaChaPoly_SHA256",
+      "psk": "9ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d74",
+      "respEphemeral": "7c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e55",
+      "respStatic": "5d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f36",
+      "transport": [
+        {
+          "ciphertext": "aacada2e9b767dfbf089ca11e81b6a415b89504b156080d1b2b8538537abd9e9644a8cac83ab092a72737e4d9573130c1971ca1dcf9a789771f922f5b747d2b929fdc9e27e94a05ff71b5fee43259842b15e86cceed4933bc012",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"hello\",\"doer\":\"0.1.0\",\"proto\":1,\"platform\":\"macos\",\"arch\":\"aarch64\"}"
+        },
+        {
+          "ciphertext": "3a24654d30835b45fe01741a2491133cdfaaa447c5613f7ddecd2e5f114042bc39c051dbe3d65a1395375b6cf467e47a",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"welcome\",\"server\":\"0.1.0\"}"
+        },
+        {
+          "ciphertext": "aa9f7c4eeca34a6de08887a889c68796d48f55c2a43b41bc8bc3263530e5b8381b98000a086ed50986b42c11831f599b4360730e71e9ea5fe22c864e25ce",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"call\",\"id\":\"c1\",\"op\":\"status\",\"args\":{}}"
+        },
+        {
+          "ciphertext": "66135c1e2e8ede56e304a8d87b500b009da819dc2b6ee9cadda7e9e3381cc093811afba1e959d42a2fd25c3d966ccda3d462668a72616417cf8b8b2bd8393f8f8a96ba",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"result\",\"id\":\"c1\",\"data\":{\"bash\":\"seatbelt\"}}"
+        },
+        {
+          "ciphertext": "1c7a9016d1d832ee774fa5a32bd94d1babc6e46f8cf5ff852ba2f938dd",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"rekey\"}"
+        },
+        {
+          "ciphertext": "a207db858c81b56193395b1e666ed5b3d6e8ed91fcab34d539a5111224e146c4e8150550d248df73585ac6b9d84133bb93ab17437a29fcd821596d558d42ca37e2efcb10aed5a7725b984e157bd0672c2c6609e69a29bad6e2b39ffbb78bca5af2521ef1c3084a30d18f42",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"event\",\"id\":\"c2\",\"kind\":\"output\",\"stream\":\"stdout\",\"data\":\"after the doer rekeyed\\n\"}"
+        },
+        {
+          "ciphertext": "6ddbdf3e5798edb99a1d98c61ad5336b400f6dec19935b5cafa771f740",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"rekey\"}"
+        },
+        {
+          "ciphertext": "2757a11c04c9a0251c21f04d9608f665ed9af329956b6ff21bb00adef63c270ac2697c13027bdb2f",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"cancel\",\"id\":\"c2\"}"
+        },
+        {
+          "ciphertext": "acb6afcd7d223d60d1660d3be7d594a4d09dcf5419abb80ac7d0f4371145188c98299ae380e1e2d819ddabd44f84b287a41d6fc7307e3065715bd447c71380618d6011bafc5252b71ff76ef04890fb1d",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"error\",\"id\":\"c2\",\"code\":\"cancelled\",\"message\":\"cancelled\"}"
+        }
+      ]
+    },
+    {
+      "handshake": [
+        "b99fe0f4c73a06edee98321e8753ab3e17d483a84b47b426f3d246fd0212920e1ac6b552a4cdade4b04a7566c9687a638ffeeff27863f9f08c310ebea770c3c35d204692576d8d49228e110b50bf849bd9f6ef4d5d02fdbef7ea1e9c866c5077",
+        "ab4a93b89a41a1fb3c39a5da9fc79769e8aa555adcea2d1fea68c9896565617c38a84ef7103c0bc0cdbb9c25dc349974"
+      ],
+      "handshakeHash": "5aa141919a2350a0d0d7fd6bc9ca0886028e551122d520428dbc6d3002cdf384",
+      "initEphemeral": "3e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb02091017",
+      "initStatic": "1f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8",
+      "name": "connect",
+      "prologue": "79656e61646f65722f310a59444f3102",
+      "protocol": "Noise_IK_25519_ChaChaPoly_SHA256",
+      "respEphemeral": "7c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e55",
+      "respStatic": "5d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f36",
+      "transport": [
+        {
+          "ciphertext": "856561470f398ad86e579eac9661fdf1cee4ac851b42ea01c3687b7de6e67eb3346012938e055158c92efbee4350f49fc62f7affefceb7acfc78eef0d8772c41ae23b3a25cf9399aade2b2f5dc53c28d88f227c1087300d10ec9",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"hello\",\"doer\":\"0.1.0\",\"proto\":1,\"platform\":\"macos\",\"arch\":\"aarch64\"}"
+        },
+        {
+          "ciphertext": "c305cc9f5e132d594740fe992e98adf13fa7a7927c2cce3af6a74389accf4bd7d29e8183d01b44e632c7f598bf5c9d6d",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"welcome\",\"server\":\"0.1.0\"}"
+        },
+        {
+          "ciphertext": "1960452c2f16139b914f8ab1ceb65f84d7218656e1ab26c00e4095131300f25d58086eb0bbe5501838908bdd31c448a9cda57c555a5cfec50aa3c99e1987",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"call\",\"id\":\"c1\",\"op\":\"status\",\"args\":{}}"
+        },
+        {
+          "ciphertext": "1b1830a54f92dfc50a80264cb65c3ebb0ec78a299e552db549e9d2a23cb5172860f9061af5801f5b394dbb66ed0110d33b9b9d4d31d2c4186ec9ecd34cac87b9bf1b7e",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"result\",\"id\":\"c1\",\"data\":{\"bash\":\"seatbelt\"}}"
+        },
+        {
+          "ciphertext": "d160708d416742c8e6c46f265e15f601f39638f5fb85d3e783729771ba",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"rekey\"}"
+        },
+        {
+          "ciphertext": "13a2900e46dffd7a2097e777bc08e408b7b048040ee3b0fc1a2bc97c49c402da266a14d6afd5f5c70ea9ad3e0192124cefb08639597b360251ebcc1b56c13d7f0ca040a5546221cb604d5fd1b42ee6fae0749679aa6a9c098be2b9f9da55a486a6bc2d07e6e6a7ee16aa7e",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"event\",\"id\":\"c2\",\"kind\":\"output\",\"stream\":\"stdout\",\"data\":\"after the doer rekeyed\\n\"}"
+        },
+        {
+          "ciphertext": "25e13a865900e8bb3d55116c76c88b50eebd2cd483ad94ada227a84b64",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"rekey\"}"
+        },
+        {
+          "ciphertext": "14a9c1d23b5daadf7236b8c68a1666a580e1ef101ec0b08c52a546eb466ef2458b4211559d6132f2",
+          "dir": "r2i",
+          "plaintext": "{\"t\":\"cancel\",\"id\":\"c2\"}"
+        },
+        {
+          "ciphertext": "e533087e97662bd1de7b8ccf64045888ea5f365bbe92f80a0a97f8f0ed8daece2eb2de69edc6616234462cc43d8294d0a8440fcf66a56624ca64265776746e34207649ce98aa86468287c3faf5873dc1",
+          "dir": "i2r",
+          "plaintext": "{\"t\":\"error\",\"id\":\"c2\",\"code\":\"cancelled\",\"message\":\"cancelled\"}"
+        }
+      ]
+    }
+  ],
+  "v": 1
+}

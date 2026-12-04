@@ -1,0 +1,24 @@
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const PROTO: u32 = 1;
+
+pub mod audit;
+pub mod cli;
+pub mod code;
+pub mod config;
+pub mod confirm;
+pub mod console;
+pub mod fingerprint;
+pub mod fsutil;
+pub mod guard;
+pub mod limits;
+pub mod noise;
+pub mod ops;
+pub mod paths;
+pub mod platform;
+pub mod proto;
+pub mod reconnect;
+pub mod rules;
+pub mod sandbox;
+pub mod scan;
+pub mod session;
+pub mod ws;
