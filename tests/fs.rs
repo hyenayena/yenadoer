@@ -98,9 +98,19 @@ fn status_lists_folders_and_limits() {
 #[test]
 fn list_is_gone_and_paths_are_checked() {
 	let (_t, ctx) = setup("ls", Answer::No);
-	assert_eq!(call(&ctx, "list", json!({"folder": "w", "path": ""}), vec![]).1.unwrap_err().0, ErrorCode::UnknownOp, "bash ls lists");
-	assert_eq!(call(&ctx, "read", json!({"folder": "nope", "path": "a"}), vec![]).1.unwrap_err().0, ErrorCode::NotFound);
-	assert_eq!(call(&ctx, "read", json!({"folder": "w", "path": "../a"}), vec![]).1.unwrap_err().0, ErrorCode::Invalid);
+	assert_eq!(
+		call(&ctx, "list", json!({"folder": "w", "path": ""}), vec![]).1.unwrap_err().0,
+		ErrorCode::UnknownOp,
+		"bash ls lists"
+	);
+	assert_eq!(
+		call(&ctx, "read", json!({"folder": "nope", "path": "a"}), vec![]).1.unwrap_err().0,
+		ErrorCode::NotFound
+	);
+	assert_eq!(
+		call(&ctx, "read", json!({"folder": "w", "path": "../a"}), vec![]).1.unwrap_err().0,
+		ErrorCode::Invalid
+	);
 }
 
 #[test]
@@ -223,12 +233,28 @@ fn a_closed_folder_answers_closed_for_missing_names_too() {
 	t.put("work/.yenarules", "[deny read]\n.secret-tools\n[deny write]\nlocked/\n");
 	t.put("work/.secret-tools/real.txt", "x");
 	t.put("work/locked/a.txt", "x");
-	for path in [".secret-tools/real.txt", ".secret-tools/nothing.txt", ".secret-tools/no/such/dir.txt"] {
+	for path in [
+		".secret-tools/real.txt",
+		".secret-tools/nothing.txt",
+		".secret-tools/no/such/dir.txt",
+	] {
 		let r = call(&ctx, "read", json!({"folder": "w", "path": path}), vec![]).1;
 		assert_eq!(r.unwrap_err().0, ErrorCode::Denied, "read {path}");
 	}
-	assert_eq!(upload(&ctx, "locked/new.txt", "create", b"x", json!({})).unwrap_err().0, ErrorCode::Denied);
-	assert_eq!(upload(&ctx, "locked/sub/new.txt", "create", b"x", json!({"mkdirs": true})).unwrap_err().0, ErrorCode::Denied);
+	assert_eq!(
+		upload(&ctx, "locked/new.txt", "create", b"x", json!({})).unwrap_err().0,
+		ErrorCode::Denied
+	);
+	assert_eq!(
+		upload(&ctx, "locked/sub/new.txt", "create", b"x", json!({"mkdirs": true}))
+			.unwrap_err()
+			.0,
+		ErrorCode::Denied
+	);
 	let r = call(&ctx, "read", json!({"folder": "w", "path": "open/nothing.txt"}), vec![]).1;
-	assert_eq!(r.unwrap_err().0, ErrorCode::NotFound, "outside closed paths a missing file is just missing");
+	assert_eq!(
+		r.unwrap_err().0,
+		ErrorCode::NotFound,
+		"outside closed paths a missing file is just missing"
+	);
 }

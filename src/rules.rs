@@ -449,10 +449,21 @@ pub fn sbpl_rules(dir: &Path, text: &str) -> Result<Vec<SbplRule>, String> {
 		}
 	};
 	let full = |l: &Line| -> Result<String, String> {
-		let ere = l.ere.clone().map_err(|e| format!("{d}/{RULES_FILE}: a pattern bash cannot apply ({e})"))?;
-		let place = if l.anchored { format!("^{base}/{ere}") } else { format!("^{base}/(.*/)?{ere}") };
+		let ere = l
+			.ere
+			.clone()
+			.map_err(|e| format!("{d}/{RULES_FILE}: a pattern bash cannot apply ({e})"))?;
+		let place = if l.anchored {
+			format!("^{base}/{ere}")
+		} else {
+			format!("^{base}/(.*/)?{ere}")
+		};
 		// An exception for a folder only (`!name/`) must not reopen a file of that name: it covers what is inside.
-		Ok(if l.neg && l.folder_only { format!("{place}/.*$") } else { format!("{place}(/.*)?$") })
+		Ok(if l.neg && l.folder_only {
+			format!("{place}/.*$")
+		} else {
+			format!("{place}(/.*)?$")
+		})
 	};
 	let mut out = vec![];
 	for (i, lines) in sections.0.iter().enumerate() {
@@ -466,7 +477,11 @@ pub fn sbpl_rules(dir: &Path, text: &str) -> Result<Vec<SbplRule>, String> {
 				continue;
 			}
 			let except = lines[k + 1..].iter().filter(|e| e.neg).map(&full).collect::<Result<Vec<_>, _>>()?;
-			out.push(SbplRule { read, regex: full(l)?, except });
+			out.push(SbplRule {
+				read,
+				regex: full(l)?,
+				except,
+			});
 		}
 	}
 	Ok(out)

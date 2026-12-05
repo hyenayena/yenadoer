@@ -263,7 +263,11 @@ impl Snapshot {
 				Some(_) => ok = false,
 				None => {
 					let Ok(m) = fs::symlink_metadata(&path) else { continue };
-					let gone = if m.is_dir() { fs::remove_dir(&path) } else { fs::remove_file(&path) };
+					let gone = if m.is_dir() {
+						fs::remove_dir(&path)
+					} else {
+						fs::remove_file(&path)
+					};
 					ok &= gone.is_ok();
 				}
 			}

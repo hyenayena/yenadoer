@@ -125,7 +125,10 @@ pub fn profile(spec: &CommandSpec) -> (String, Vec<(String, String)>) {
 			p += &format!("(deny {ops} {hit})\n");
 		} else {
 			let except: Vec<String> = r.except.iter().map(|e| format!("(regex #\"{}\")", esc(e))).collect();
-			p += &format!("(deny {ops} (require-all {hit} (require-not (require-any {}))))\n", except.join(" "));
+			p += &format!(
+				"(deny {ops} (require-all {hit} (require-not (require-any {}))))\n",
+				except.join(" ")
+			);
 		}
 	}
 	for (i, w) in spec.write_denies.iter().enumerate() {

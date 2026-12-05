@@ -213,7 +213,10 @@ fn a_cut_snapshot_reports_no_new_files_and_deletes_nothing() {
 fn seatbelt_applies_yenarules_to_existing_and_new_paths_and_keeps_secrets_unwritable() {
 	let t = TempDir::new("bash-rules");
 	let ctx = setup(&t, false, Answer::No);
-	t.put("work/.yenarules", "[deny read]\nclosed/\n!closed/open.txt\n[deny write]\nro.txt\n[ask write]\nscripts/\n");
+	t.put(
+		"work/.yenarules",
+		"[deny read]\nclosed/\n!closed/open.txt\n[deny write]\nro.txt\n[ask write]\nscripts/\n",
+	);
 	t.put("work/closed/a.txt", "secret");
 	t.put("work/closed/open.txt", "fine");
 	t.put("work/ro.txt", "read only");
@@ -236,7 +239,11 @@ fn seatbelt_applies_yenarules_to_existing_and_new_paths_and_keeps_secrets_unwrit
 	assert_ne!(run("echo x > sub/new.key").0, 0);
 	assert_ne!(run("echo x >> .env").0, 0, "a secret file stays unwritable");
 	assert_eq!(std::fs::read_to_string(t.path().join("work/.env")).unwrap(), "SECRET=1");
-	assert_eq!(run("echo ok > free.txt && cat free.txt"), (0, "ok\n".into()), "the rest of the folder is open");
+	assert_eq!(
+		run("echo ok > free.txt && cat free.txt"),
+		(0, "ok\n".into()),
+		"the rest of the folder is open"
+	);
 	let (_, r) = bash(&ctx, json!({"folder": "w", "command": "true"}), None);
 	assert!(r.is_ok(), "no question without --net or --confirm");
 }

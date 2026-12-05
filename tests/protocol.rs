@@ -176,7 +176,10 @@ fn messages_refuse_unknown_keys_and_types() {
 		data: Some("Read w/a?".into()),
 		reason: None,
 	};
-	assert_eq!(serde_json::to_string(&ev).unwrap(), r#"{"t":"event","id":"c","kind":"ask","data":"Read w/a?"}"#);
+	assert_eq!(
+		serde_json::to_string(&ev).unwrap(),
+		r#"{"t":"event","id":"c","kind":"ask","data":"Read w/a?"}"#
+	);
 	assert!(matches!(
 		serde_json::from_str::<FromYena>(r#"{"t":"answer","id":"c","yes":true}"#).unwrap(),
 		FromYena::Answer { yes: true, .. }

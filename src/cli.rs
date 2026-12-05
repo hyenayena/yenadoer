@@ -144,7 +144,11 @@ fn pair(url: &str, ttl: Option<u32>, fresh: bool) -> Result<i32, String> {
 	let key = store.key_or_new()?;
 	let mut c = store.load()?;
 	let now = now_secs();
-	let kept = c.pending.as_ref().filter(|p| !fresh && ttl.is_none() && reusable(p, &url, now)).and_then(|p| Some((unhex::<32>(&p.psk)?, unhex::<8>(&p.id)?, p.expires)));
+	let kept = c
+		.pending
+		.as_ref()
+		.filter(|p| !fresh && ttl.is_none() && reusable(p, &url, now))
+		.and_then(|p| Some((unhex::<32>(&p.psk)?, unhex::<8>(&p.id)?, p.expires)));
 	let (psk, id, expires) = match kept {
 		Some(k) => k,
 		None => {
@@ -172,7 +176,11 @@ fn pair(url: &str, ttl: Option<u32>, fresh: bool) -> Result<i32, String> {
 	};
 	let again = if kept.is_some() { "the same code as before, " } else { "" };
 	let on = console::out_colors();
-	println!("Pairing code {}\n\n  {}\n", paint(DIM, &format!("({again}valid for {}, single use)", left(expires, now)), on), paint(&format!("{BOLD};{CYAN}"), &encode(&p), on));
+	println!(
+		"Pairing code {}\n\n  {}\n",
+		paint(DIM, &format!("({again}valid for {}, single use)", left(expires, now)), on),
+		paint(&format!("{BOLD};{CYAN}"), &encode(&p), on)
+	);
 	println!("In Yena (only you can do this, not an assistant):\n  account add <name> --kind doer\n  account secret <name> code   (paste the code)\n  account grant doer            (once)\n\nWaiting for Yena at {url}…");
 	let ctx = ctx(store, state);
 	let code = reconnect::pair(&mut WsDialer, ctx.clone(), &key, &p);
@@ -203,7 +211,11 @@ fn run() -> Result<i32, String> {
 		paint(DIM, "→", on),
 		paint(DIM, "bash", on),
 		paint(DIM, "folders", on),
-		if folders.is_empty() { paint(YELLOW, "none: yenadoer allow <dir>", on) } else { paint(BOLD, &folders, on) }
+		if folders.is_empty() {
+			paint(YELLOW, "none: yenadoer allow <dir>", on)
+		} else {
+			paint(BOLD, &folders, on)
+		}
 	);
 	Ok(reconnect::run(&mut WsDialer, ctx, &key, None))
 }
@@ -283,7 +295,10 @@ fn status() -> Result<i32, String> {
 			println!("Paired with {}\nFingerprint: {words}", s.url);
 		}
 		_ if c.pending.is_some() => match &c.pending {
-			Some(p) if now_secs() < u64::from(p.expires) => println!("Pairing pending: the code is valid for {} more (yenadoer pair shows it again)", left(p.expires, now_secs())),
+			Some(p) if now_secs() < u64::from(p.expires) => println!(
+				"Pairing pending: the code is valid for {} more (yenadoer pair shows it again)",
+				left(p.expires, now_secs())
+			),
 			_ => println!("Pairing pending, but the code expired: run yenadoer pair again"),
 		},
 		_ => println!("Not paired"),

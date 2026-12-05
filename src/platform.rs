@@ -97,8 +97,14 @@ pub fn single(dir: &std::path::Path) -> Result<std::fs::File, String> {
 		let mut pid = String::new();
 		let _ = f.read_to_string(&mut pid);
 		let pid = pid.trim();
-		let who = if pid.chars().all(|c| c.is_ascii_digit()) && !pid.is_empty() { format!(" (pid {pid})") } else { String::new() };
-		return Err(format!("another yenadoer is already running{who}; two would push each other off Yena"));
+		let who = if pid.chars().all(|c| c.is_ascii_digit()) && !pid.is_empty() {
+			format!(" (pid {pid})")
+		} else {
+			String::new()
+		};
+		return Err(format!(
+			"another yenadoer is already running{who}; two would push each other off Yena"
+		));
 	}
 	let _ = f.set_len(0);
 	let _ = f.rewind();

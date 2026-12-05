@@ -47,7 +47,12 @@ fn pair_ttl_takes_a_minute_to_seven_days_and_a_pending_code_is_reused_until_it_e
 	for bad in ["", "30s", "8d", "10", "m", "1w", "-1h", "99999999999d"] {
 		assert!(parse_ttl(bad).is_err(), "{bad:?}");
 	}
-	let p = Pending { id: "00".repeat(8), psk: "00".repeat(32), expires: 1_000, url: "ws://h/doer".into() };
+	let p = Pending {
+		id: "00".repeat(8),
+		psk: "00".repeat(32),
+		expires: 1_000,
+		url: "ws://h/doer".into(),
+	};
 	assert!(reusable(&p, "ws://h/doer", 999));
 	assert!(!reusable(&p, "ws://h/doer", 1_000), "expired");
 	assert!(!reusable(&p, "ws://other/doer", 10), "another server");
@@ -60,12 +65,27 @@ fn console_lines_are_short_and_skip_status() {
 	use yenadoer::console::call_line;
 	let body = |l: Option<String>| l.map(|l| l.split_once(' ').unwrap().1.to_string());
 	assert_eq!(call_line("status", "", "", "ok", 0, false), None);
-	assert_eq!(body(call_line("read", "Projects", "yena/README.md", "ok", 12, false)).as_deref(), Some("read Projects/yena/README.md"));
-	assert_eq!(body(call_line("read", "Projects", "", "ok", 3, false)).as_deref(), Some("read Projects"));
-	assert_eq!(body(call_line("bash", "Projects", "npm test", "ok", 2400, false)).as_deref(), Some("bash Projects $ npm test 2.4s"));
-	assert_eq!(body(call_line("write", "Projects", ".env", "denied", 1, false)).as_deref(), Some("write Projects/.env ✗ denied"));
+	assert_eq!(
+		body(call_line("read", "Projects", "yena/README.md", "ok", 12, false)).as_deref(),
+		Some("read Projects/yena/README.md")
+	);
+	assert_eq!(
+		body(call_line("read", "Projects", "", "ok", 3, false)).as_deref(),
+		Some("read Projects")
+	);
+	assert_eq!(
+		body(call_line("bash", "Projects", "npm test", "ok", 2400, false)).as_deref(),
+		Some("bash Projects $ npm test 2.4s")
+	);
+	assert_eq!(
+		body(call_line("write", "Projects", ".env", "denied", 1, false)).as_deref(),
+		Some("write Projects/.env ✗ denied")
+	);
 	let clock = call_line("read", "P", "a", "ok", 0, false).unwrap();
-	assert!(clock.as_bytes()[2] == b':' && clock.as_bytes()[5] == b':' && clock.as_bytes()[8] == b' ', "{clock}");
+	assert!(
+		clock.as_bytes()[2] == b':' && clock.as_bytes()[5] == b':' && clock.as_bytes()[8] == b' ',
+		"{clock}"
+	);
 }
 
 #[test]
@@ -88,7 +108,15 @@ fn questions_go_to_yena_and_wait_for_its_answer() {
 	let make = || {
 		let (tx, rx) = sync_channel(8);
 		let (atx, arx) = channel();
-		let call = Call { id: "q1".into(), op: "read".into(), args: json!({}), cancel: Arc::new(AtomicBool::new(false)), data: channel().1, answers: arx, out: Out(tx) };
+		let call = Call {
+			id: "q1".into(),
+			op: "read".into(),
+			args: json!({}),
+			cancel: Arc::new(AtomicBool::new(false)),
+			data: channel().1,
+			answers: arx,
+			out: Out(tx),
+		};
 		(call, rx, atx)
 	};
 	let (call, rx, atx) = make();
@@ -100,7 +128,11 @@ fn questions_go_to_yena_and_wait_for_its_answer() {
 	assert_eq!(YenaPrompter::default().ask(&call, "q"), Answer::No);
 	let (call, _rx, atx) = make();
 	drop(atx);
-	assert_eq!(YenaPrompter::default().ask(&call, "q"), Answer::Cancelled, "the connection went away");
+	assert_eq!(
+		YenaPrompter::default().ask(&call, "q"),
+		Answer::Cancelled,
+		"the connection went away"
+	);
 	let (call, _rx, _atx) = make();
 	call.cancel.store(true, std::sync::atomic::Ordering::SeqCst);
 	assert_eq!(YenaPrompter::default().ask(&call, "q"), Answer::Cancelled);
@@ -112,7 +144,10 @@ fn only_one_doer_runs_per_config() {
 	let t = TempDir::new("lock");
 	let first = yenadoer::platform::single(t.path()).unwrap();
 	let e = yenadoer::platform::single(t.path()).unwrap_err();
-	assert!(e.contains("already running") && e.contains(&format!("pid {}", std::process::id())), "{e}");
+	assert!(
+		e.contains("already running") && e.contains(&format!("pid {}", std::process::id())),
+		"{e}"
+	);
 	drop(first);
 	assert!(yenadoer::platform::single(t.path()).is_ok(), "the lock goes with its holder");
 }

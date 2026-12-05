@@ -50,7 +50,11 @@ pub fn pair<D: Dialer>(d: &mut D, ctx: Arc<Ctx>, key: &Key, p: &Pairing) -> i32 
 		match d.session(&p.host, ctx.clone(), key, Mode::Pair(p.clone())) {
 			Outcome::Paired { fingerprint } => {
 				let on = crate::console::err_colors();
-				say(&format!("{} Fingerprint: {}", crate::console::paint(&format!("{};{}", crate::console::BOLD, crate::console::GREEN), "Paired.", on), crate::console::paint(crate::console::BOLD, &fingerprint, on)));
+				say(&format!(
+					"{} Fingerprint: {}",
+					crate::console::paint(&format!("{};{}", crate::console::BOLD, crate::console::GREEN), "Paired.", on),
+					crate::console::paint(crate::console::BOLD, &fingerprint, on)
+				));
 				say("Compare these words with \"doer status\" in Yena. Then allow a folder: yenadoer allow <dir>");
 				return EXIT_OK;
 			}

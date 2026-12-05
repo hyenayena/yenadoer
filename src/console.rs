@@ -36,7 +36,6 @@ pub const CYAN: &str = "36";
 /// Yena's gold, the colour of the logo on Yena's own banner.
 pub const GOLD: &str = "38;5;220";
 
-
 /// Colour only on a terminal and without NO_COLOR, so a log file stays plain text.
 pub fn colors(tty: bool) -> bool {
 	tty && std::env::var_os("NO_COLOR").is_none()
@@ -91,8 +90,16 @@ pub fn call_line(op: &str, folder: &str, target: &str, outcome: &str, ms: u128, 
 		_ if target.is_empty() => folder,
 		_ => format!("{}{target}", paint(DIM, &format!("{folder}/"), on)),
 	};
-	let took = if ms >= 1000 { format!(" {}", paint(DIM, &format!("{:.1}s", ms as f64 / 1000.0), on)) } else { String::new() };
-	let failed = if outcome == "ok" { String::new() } else { format!(" {}", paint(&format!("{BOLD};{RED}"), &format!("✗ {outcome}"), on)) };
+	let took = if ms >= 1000 {
+		format!(" {}", paint(DIM, &format!("{:.1}s", ms as f64 / 1000.0), on))
+	} else {
+		String::new()
+	};
+	let failed = if outcome == "ok" {
+		String::new()
+	} else {
+		format!(" {}", paint(&format!("{BOLD};{RED}"), &format!("✗ {outcome}"), on))
+	};
 	let op_cell = paint(&format!("{BOLD};{}", op_color(op)), op, on);
 	Some(format!("{} {op_cell} {what}{failed}{took}", paint(DIM, &clock(), on)))
 }
@@ -105,5 +112,9 @@ pub fn say(line: &str) {
 pub fn state(up: bool, text: &str) {
 	let on = err_colors();
 	let mark = if up { paint(GREEN, "●", on) } else { paint(YELLOW, "○", on) };
-	say(&format!("{} {mark} {}", paint(DIM, &clock(), on), if up { text.to_string() } else { paint(DIM, text, on) }));
+	say(&format!(
+		"{} {mark} {}",
+		paint(DIM, &clock(), on),
+		if up { text.to_string() } else { paint(DIM, text, on) }
+	));
 }

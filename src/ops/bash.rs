@@ -118,7 +118,11 @@ pub fn bash(ctx: &Ctx, call: &Call) -> OpResult {
 		.filter(|(on, _)| *on)
 		.map(|(_, t)| *t)
 		.collect::<String>();
-		ask(ctx, call, &format!("Run in {}: {}?{why}", clean(&f.name, 64), clean(&a.command, 300)))?;
+		ask(
+			ctx,
+			call,
+			&format!("Run in {}: {}?{why}", clean(&f.name, 64), clean(&a.command, 300)),
+		)?;
 	}
 	let home = crate::platform::home().unwrap_or_else(|| PathBuf::from("/nonexistent"));
 	let mut secret_dirs: Vec<PathBuf> = HOME_SECRET_DIRS.iter().map(|s| home.join(s)).filter(|p| p.exists()).collect();
@@ -129,7 +133,11 @@ pub fn bash(ctx: &Ctx, call: &Call) -> OpResult {
 			.flatten()
 			.filter(|p| p.exists()),
 	);
-	let mut write_denies = if seatbelt { snap.protected_writes.clone() } else { snap.write_denies.clone() };
+	let mut write_denies = if seatbelt {
+		snap.protected_writes.clone()
+	} else {
+		snap.write_denies.clone()
+	};
 	if !autorun {
 		write_denies.extend(snap.autorun_paths.iter().cloned());
 	}
@@ -151,7 +159,11 @@ pub fn bash(ctx: &Ctx, call: &Call) -> OpResult {
 	let changed = snap.compare();
 	if !changed.is_empty() {
 		// Seatbelt already refuses autorun writes, so what changed there was changed by something else: never undo it.
-		let reverted = if autorun || ctx.sandbox.name() == "seatbelt" { false } else { snap.revert(&changed) };
+		let reverted = if autorun || ctx.sandbox.name() == "seatbelt" {
+			false
+		} else {
+			snap.revert(&changed)
+		};
 		let shown: Vec<_> = changed.iter().take(AUTORUN_CHANGED_MAX).collect();
 		out["autorun"] = json!({"changed": shown, "reverted": reverted});
 	}
@@ -166,8 +178,12 @@ fn seatbelt_rules(root: &std::path::Path) -> Result<Vec<crate::rules::SbplRule>,
 	let mut out = vec![];
 	for file in crate::rules::rules_files(root, RULES_WALK_MAX).map_err(refuse)? {
 		let dir = file.parent().unwrap_or(root);
-		let text = std::fs::read(&file).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
-		let too_big = std::fs::metadata(&file).map(|m| m.len() > crate::rules::RULES_MAX_BYTES).unwrap_or(true);
+		let text = std::fs::read(&file)
+			.map(|b| String::from_utf8_lossy(&b).into_owned())
+			.unwrap_or_default();
+		let too_big = std::fs::metadata(&file)
+			.map(|m| m.len() > crate::rules::RULES_MAX_BYTES)
+			.unwrap_or(true);
 		// Too big or unreadable counts as broken, which closes the folder, as verdict does.
 		let text = if too_big { "\0".to_string() } else { text };
 		out.extend(crate::rules::sbpl_rules(dir, &text).map_err(refuse)?);
