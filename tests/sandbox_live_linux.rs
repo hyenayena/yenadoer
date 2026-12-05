@@ -46,9 +46,16 @@ fn bwrap_keeps_writes_in_the_folder_hides_secrets_and_the_network() {
 	let t = TempDir::new("bw");
 	let s = spec(&t, "echo in > inside.txt && cat inside.txt");
 	assert_eq!(run(&sb, &s).0, 0);
+	// /tmp is a tmpfs inside the sandbox: a write there succeeds but never reaches the host.
 	let outside = t.path().join("outside.txt");
-	assert_ne!(run(&sb, &spec(&t, &format!("echo x > '{}'", outside.display()))).0, 0);
+	run(&sb, &spec(&t, &format!("echo x > '{}'", outside.display())));
 	assert!(!outside.exists());
+	// The rest of the file system is read-only: /var/tmp is writable on the host, not in the sandbox.
+	let host = std::path::Path::new("/var/tmp").join(format!("yenadoer-bw-outside-{}", yenadoer::fsutil::random_hex(6)));
+	let (code, out) = run(&sb, &spec(&t, &format!("echo x > '{}'", host.display())));
+	assert_ne!(code, 0);
+	assert!(out.contains("Read-only"), "{out}");
+	assert!(!host.exists());
 	let (_, out) = run(&sb, &spec(&t, "cat \"$HOME/.ssh/id_ed25519\""));
 	assert!(!out.contains("PRIVATE"));
 	let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();

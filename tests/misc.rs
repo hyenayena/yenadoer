@@ -138,16 +138,14 @@ fn questions_go_to_yena_and_wait_for_its_answer() {
 	assert_eq!(YenaPrompter::default().ask(&call, "q"), Answer::Cancelled);
 }
 
-#[cfg(unix)]
 #[test]
 fn only_one_doer_runs_per_config() {
 	let t = TempDir::new("lock");
 	let first = yenadoer::platform::single(t.path()).unwrap();
 	let e = yenadoer::platform::single(t.path()).unwrap_err();
-	assert!(
-		e.contains("already running") && e.contains(&format!("pid {}", std::process::id())),
-		"{e}"
-	);
+	assert!(e.contains("already running"), "{e}");
+	#[cfg(unix)]
+	assert!(e.contains(&format!("pid {}", std::process::id())), "{e}");
 	drop(first);
 	assert!(yenadoer::platform::single(t.path()).is_ok(), "the lock goes with its holder");
 }

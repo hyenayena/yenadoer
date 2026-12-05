@@ -112,7 +112,28 @@ pub fn single(dir: &std::path::Path) -> Result<std::fs::File, String> {
 	Ok(f)
 }
 
-#[cfg(not(unix))]
-pub fn single(_dir: &std::path::Path) -> Result<(), String> {
-	Ok(())
+/// Windows: `run.lock` opened with no sharing; a second open fails while this process lives.
+#[cfg(windows)]
+pub fn single(dir: &std::path::Path) -> Result<std::fs::File, String> {
+	use std::io::Write;
+	use std::os::windows::fs::OpenOptionsExt;
+	const ERROR_SHARING_VIOLATION: i32 = 32;
+	std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+	let mut f = std::fs::OpenOptions::new()
+		.read(true)
+		.write(true)
+		.create(true)
+		.truncate(false)
+		.share_mode(0)
+		.open(dir.join("run.lock"))
+		.map_err(|e| {
+			if e.raw_os_error() == Some(ERROR_SHARING_VIOLATION) {
+				"another yenadoer is already running; two would push each other off Yena".to_string()
+			} else {
+				format!("cannot open the run lock: {e}")
+			}
+		})?;
+	let _ = f.set_len(0);
+	let _ = write!(f, "{}", std::process::id());
+	Ok(f)
 }
