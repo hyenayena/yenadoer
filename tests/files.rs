@@ -60,10 +60,14 @@ fn allow_refuses_home_its_parents_system_and_secret_dirs_and_overlap() {
 	let conf = home.join(".config/yenadoer");
 	std::fs::create_dir_all(&conf).unwrap();
 	let protected = vec![conf.clone()];
+	let sys = t.path().join("sys");
+	std::fs::create_dir_all(&sys).unwrap();
+	let sys = std::fs::canonicalize(&sys).unwrap();
+	let sys_text = sys.to_string_lossy().into_owned();
 	let ctx = AllowContext {
 		home: Some(&home),
 		protected: &protected,
-		system: &["/usr"],
+		system: &[sys_text.as_str()],
 	};
 	let mut c = Config::default();
 	let f = allow(&mut c, &proj, None, true, false, &ctx).unwrap();
@@ -77,7 +81,7 @@ fn allow_refuses_home_its_parents_system_and_secret_dirs_and_overlap() {
 		(conf.clone(), "doer's own"),
 		(home.join(".config"), "doer's own"),
 		(proj.join("inner"), "does not exist"),
-		(PathBuf::from("/usr"), "system"),
+		(sys.clone(), "system"),
 	] {
 		let err = allow(&mut c, &dir, Some("x"), false, false, &ctx).unwrap_err();
 		assert!(err.contains(why), "{}: {err}", dir.display());
@@ -149,5 +153,25 @@ fn relative_paths_stay_inside_the_folder() {
 		let c = std::ffi::CString::new(fifo.to_str().unwrap()).unwrap();
 		assert_eq!(unsafe { libc::mkfifo(c.as_ptr(), 0o600) }, 0);
 		assert_eq!(resolve(&root, "pipe", Access::Read).unwrap_err().0, ErrorCode::Denied);
+	}
+}
+
+#[test]
+fn windows_system_folders_match_canonical_paths_by_component() {
+	use yenadoer::config::windows_system;
+	let roots: Vec<String> = ["c:\\windows", "c:\\program files", "D:\\Apps"]
+		.iter()
+		.map(|s| s.to_string())
+		.collect();
+	for p in [
+		r"\\?\C:\Windows",
+		r"\\?\C:\WINDOWS\System32",
+		r"C:\Program Files\x",
+		r"\\?\d:\apps\tool",
+	] {
+		assert!(windows_system(p, &roots), "{p}");
+	}
+	for p in [r"\\?\C:\WindowsApps2", r"\\?\C:\Users\me\src", r"C:\Program Files Extra"] {
+		assert!(!windows_system(p, &roots), "{p}");
 	}
 }

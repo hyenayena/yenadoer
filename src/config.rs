@@ -166,6 +166,45 @@ pub const SYSTEM_DIRS: &[&str] = &[
 	"/etc", "/usr", "/bin", "/sbin", "/var", "/private", "/System", "/Library", "/opt", "/dev", "/proc", "/sys", "/boot", "/root",
 ];
 
+const WINDOWS_SYSTEM: &[&str] = &["c:\\windows", "c:\\program files", "c:\\program files (x86)", "c:\\programdata"];
+const WINDOWS_SYSTEM_ENV: &[&str] = &[
+	"SystemRoot",
+	"windir",
+	"ProgramFiles",
+	"ProgramFiles(x86)",
+	"ProgramW6432",
+	"ProgramData",
+];
+
+/// The Windows system folders: the usual places, and wherever the environment says they are (another drive).
+pub fn windows_system_roots() -> Vec<String> {
+	let mut roots: Vec<String> = WINDOWS_SYSTEM.iter().map(|s| s.to_string()).collect();
+	roots.extend(
+		WINDOWS_SYSTEM_ENV
+			.iter()
+			.filter_map(|k| std::env::var(k).ok())
+			.filter(|v| !v.is_empty()),
+	);
+	roots
+}
+
+/// Whether a Windows path lies in one of `roots`, by whole components and ignoring case. Canonical paths carry the
+/// `\\?\` prefix, which a plain prefix test on "c:\windows" never matches.
+pub fn windows_system(path: &str, roots: &[String]) -> bool {
+	let norm = |p: &str| -> Vec<String> {
+		let p = p.strip_prefix(r"\\?\").unwrap_or(p);
+		p.split(['\\', '/'])
+			.filter(|c| !c.is_empty())
+			.map(|c| c.to_ascii_lowercase())
+			.collect()
+	};
+	let path = norm(path);
+	roots
+		.iter()
+		.map(|r| norm(r))
+		.any(|r| !r.is_empty() && r.len() <= path.len() && path[..r.len()] == r[..])
+}
+
 fn within(child: &Path, dir: &Path) -> bool {
 	child == dir || child.starts_with(dir)
 }
@@ -195,11 +234,7 @@ pub fn allow(c: &mut Config, dir: &Path, name: Option<&str>, net: bool, confirm:
 	if real.parent().is_none() {
 		return Err("the whole disk cannot be allowed".into());
 	}
-	let text = real.to_string_lossy();
-	if ctx.system.iter().any(|s| within(&real, Path::new(s)))
-		|| text.to_ascii_lowercase().starts_with("c:\\windows")
-		|| text.to_ascii_lowercase().starts_with("c:\\program files")
-	{
+	if ctx.system.iter().any(|s| within(&real, Path::new(s))) || windows_system(&real.to_string_lossy(), &windows_system_roots()) {
 		return Err(format!("{} is a system folder", real.display()));
 	}
 	#[cfg(unix)]
