@@ -4,7 +4,7 @@ The program on your machine that lets a yena server work in folders you allow: i
 The wire format is in `protocol/README.md`; the yena side is the `doer` module of yena (https://github.com/hyenayena/doer), which keeps the same protocol files.
 
 ## Install
-- A release: download `yenadoer-v<version>-<target>` and `SHA256SUMS` from the GitHub release, check it (`shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS, `sha256sum -c SHA256SUMS --ignore-missing` on Linux, `Get-FileHash` on Windows), make it executable and put it on your `PATH`.
+- A release: download `yenadoer-v<version>-<target>`, `SHA256SUMS` and `SHA256SUMS.sig` from the GitHub release, check the signature with [`release/release-key.pub`](release/release-key.pub) (OpenSSL 3: `base64 -d SHA256SUMS.sig > sig && openssl pkeyutl -verify -rawin -pubin -inkey release-key.pub -in SHA256SUMS -sigfile sig`) and the file (`shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS, `sha256sum -c SHA256SUMS --ignore-missing` on Linux, `Get-FileHash` on Windows), make it executable and put it on your `PATH`.
 - From source: `cargo build --release --locked` (Rust through rustup or `brew install rust`); the binary is `target/release/yenadoer`.
 
 ## Use
@@ -47,6 +47,6 @@ Every message in both directions is scanned for private keys and well-known toke
 
 ## Development
 
-`cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo test --locked` are what CI runs (Linux, macOS, Windows). A tag `v<version>` (the version in `Cargo.toml`) builds the release: a static program for each system and `SHA256SUMS`, which yena's `doer binaries fetch <version>` downloads and checks.
+`cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo test --locked` are what CI runs (Linux, macOS, Windows). A tag `v<version>` (the version in `Cargo.toml`) builds the release: a static program for each system and `SHA256SUMS`, signed with yena's release key (`release/sign.sh`; the secret `YENA_RELEASE_KEY`). yena's `doer binaries fetch <version>` checks the signature and the files. The tag has to be on `main`.
 
 `protocol/` is the contract with yena's `doer` module, which keeps the same three files. `tests/protocol_vectors.rs` generates `protocol/vectors.json` and fails when the file drifts from the code; after a change, copy `protocol/` to the module (`modules/doer/protocol/` in yena) and run its tests (`dev check doer`), which check the same bytes from the TypeScript side.

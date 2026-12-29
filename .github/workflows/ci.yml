@@ -22,3 +22,12 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked --no-fail-fast
+  # The one name a branch rule requires.
+  check:
+    needs: test
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "$TEST" = success
+        env:
+          TEST: ${{ needs.test.result }}
